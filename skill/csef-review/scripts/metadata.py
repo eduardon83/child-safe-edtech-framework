@@ -432,10 +432,11 @@ metadata/sg-mdf.json, sg-mdf.xml  Serious Games Metadata Format (DIN SPEC 91380)
 metadata/lrmi.jsonld              schema.org LearningResource description
 csef/findings.json                CSEF scan results (child safety, privacy, commercial practices, design)
 precheck/                         serious-game quality pre-check (criteria of Caserman et al. 2020)
+                                  and EU content criteria pre-check (EU guidelines on digital education content)
 evidence/index.json               evidence the team cites, with links or file paths
 MANIFEST.json                     list of files with SHA-256 hashes
 
-The pre-check is not a label. No labelling body issued or endorsed this package. It holds no learner data.
+The pre-checks are not labels or scores. No labelling body issued or endorsed this package. It holds no learner data.
 """
 
 
@@ -463,9 +464,12 @@ def build_package(repo: Path, root: Path, out_dir: Path, findings_path=None, com
     (work / "csef" / "findings.json").write_text(json.dumps(findings, indent=2, ensure_ascii=False, default=str),
                                                  encoding="utf-8")
     precheck.write_outputs(pre, work / "precheck", ["json", "md", "html"])
+    eu = precheck.assess(repo, root, m, findings, json.loads(Path(compass_path).read_text(encoding="utf-8"))
+                         if compass_path else None, "eu-content")
+    precheck.write_outputs(eu, work / "precheck", ["json", "md", "html"])
     if compass_path:
         shutil.copy(compass_path, work / "csef" / "compass.json")
-    ev = evidence_index(repo, m, pre)
+    ev = evidence_index(repo, m, pre) + [r for r in evidence_index(repo, {}, eu)]
     (work / "evidence").mkdir()
     if include_evidence:
         for e in ev:
@@ -482,7 +486,7 @@ def build_package(repo: Path, root: Path, out_dir: Path, findings_path=None, com
         "package_format": 1, "created": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "tool": {"name": TOOL, "version": scan.TOOL_VERSION}, "product": m.get("product"), "gameID": gid,
         "sgmdf_core_complete": not problems, "sgmdf_problems": problems, "notes": notes,
-        "precheck_summary": pre["summary"], "disclaimer": precheck.DISCLAIMER,
+        "precheck_summary": pre["summary"], "eu_content_summary": eu["summary"], "disclaimer": precheck.DISCLAIMER,
         "files": [{"path": str(p.relative_to(work)), "bytes": p.stat().st_size, "sha256": sha256(p)} for p in files],
     }
     (work / "MANIFEST.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

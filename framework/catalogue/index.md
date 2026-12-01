@@ -2,12 +2,12 @@
 
 # Rule catalogue
 
-CSEF v0.14.1: 131 rules. Level 1 = Legal baseline, 2 = Forward-compliant, 3 = Best practice.
+CSEF v0.15.0: 134 rules. Level 1 = Legal baseline, 2 = Forward-compliant, 3 = Best practice.
 
 | Level | MUST | SHOULD |
 |---|---|---|
 | 1 Legal baseline | 46 | 2 |
-| 2 Forward-compliant | 41 | 12 |
+| 2 Forward-compliant | 41 | 15 |
 | 3 Best practice | 0 | 30 |
 
 | ID | Title | Profiles | Strength | Level | Age bands |
@@ -77,6 +77,7 @@ CSEF v0.14.1: 131 rules. Level 1 = Legal baseline, 2 = Forward-compliant, 3 = Be
 | CORE-CHT-15 | Bullying between children follows the school's procedure, or a default one | core | SHOULD | 2 | all |
 | CORE-CNT-01 | Asset provenance and licences recorded | core | SHOULD | 3 | all |
 | CORE-CNT-02 | Age rating self-assessment | core | SHOULD | 3 | all |
+| CORE-CNT-03 | Teachers know what they may do with the content | core | SHOULD | 2 | all |
 | CORE-COM-01 | No advertising or ad tracking SDKs | core | MUST | 1 | all |
 | CORE-COM-02 | Third-party analytics and session recording reviewed | core | SHOULD | 2 | all |
 | CORE-COM-03 | No dark patterns | core | MUST | 1 | all |
@@ -120,9 +121,11 @@ CSEF v0.14.1: 131 rules. Level 1 = Legal baseline, 2 = Forward-compliant, 3 = Be
 | CORE-DES-06 | Celebrations are short and proportional | core | SHOULD | 3 | all |
 | CORE-DES-07 | No colour-psychology claims | core | SHOULD | 3 | all |
 | CORE-DES-08 | Families and lives are shown without one default model | core | SHOULD | 3 | all |
+| CORE-DES-09 | Engagement comes from the learning task | core | SHOULD | 2 | all |
 | CORE-GOV-01 | Product declares its CSEF manifest | core | MUST | 1 | all |
 | CORE-GOV-02 | Legal scope of the EU KIDS Act is assessed and recorded | core | SHOULD | 2 | all |
 | CORE-GOV-03 | Child rights impact assessment | core | SHOULD | 3 | all |
+| CORE-GOV-04 | Price, total cost and continuity are clear to schools | core | SHOULD | 2 | all |
 | CORE-INT-01 | Country rules are configuration, not code | core | SHOULD | 3 | all |
 | CORE-INT-02 | Schools can take their data and leave | core | SHOULD | 2 | all |
 | CORE-INT-03 | Sign-in and rosters come from the school, with the minimum data | core | SHOULD | 3 | all |

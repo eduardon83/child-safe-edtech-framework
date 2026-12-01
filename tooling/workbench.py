@@ -15,6 +15,7 @@ Tools:
   describe   description check: csef.yaml and the files it links, without code (scan.py --description-only)
   compass    Literacy Compass on the documents
   precheck   serious-game pre-check (uses describe and compass when they ran)
+  eucontent  EU content criteria pre-check (the 8 criteria of the EU guidelines; uses describe and compass)
   package    metadata export and label package
   coc        code-of-conduct comparison
   events     event file check against the child-safe profile and the catalogue
@@ -42,9 +43,10 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import scan  # noqa: E402
 
-TOOLS = ["describe", "compass", "precheck", "package", "coc", "events", "feed", "feedcheck"]
+TOOLS = ["describe", "compass", "precheck", "eucontent", "package", "coc", "events", "feed", "feedcheck"]
 TITLES = {
     "describe": "Description check", "compass": "Literacy Compass", "precheck": "Serious-game pre-check",
+    "eucontent": "EU content criteria",
     "package": "Label package", "coc": "Code-of-conduct comparison", "events": "Event file check",
     "feed": "Open evidence feed", "feedcheck": "Evidence feed check",
 }
@@ -270,6 +272,17 @@ def run(work: str | Path, tools: list[str], out: str | Path, opts: dict | None =
                     argv += ["--compass", str(compass_json)]
                 code, log = _call(precheck.main, argv)
                 add(tool, code, log)
+            elif tool == "eucontent":
+                if not manifest_path.exists():
+                    add(tool, 2, "", False, "Describe the product first (step 1).")
+                    continue
+                argv = ["--repo", str(work), "--out-dir", str(d), "--level", level, "--set", "eu-content"]
+                if findings.exists():
+                    argv += ["--findings", str(findings)]
+                if compass_json.exists():
+                    argv += ["--compass", str(compass_json)]
+                code, log = _call(precheck.main, argv)
+                add(tool, code, log)
             elif tool == "package":
                 if not manifest_path.exists():
                     add(tool, 2, "", False, "Describe the product first (step 1).")
@@ -367,6 +380,10 @@ def summarise(tool: str, d: Path) -> str:
         s = (js("precheck.json") or {}).get("summary", {})
         return (f"{s.get('ready', 0)} criteria ready, {s.get('partial', 0)} partial, {s.get('missing', 0)} missing, "
                 f"{_n(s.get('issue', 0), 'CSEF issue')}. Preparation, not a label.")
+    if tool == "eucontent":
+        s = (js("eu-content.json") or {}).get("summary", {})
+        return (f"Of the 8 EU criteria: {s.get('ready', 0)} ready, {s.get('partial', 0)} partial, {s.get('missing', 0)} missing, "
+                f"{_n(s.get('issue', 0), 'CSEF issue')}. A profile, never a score.")
     if tool == "package":
         z = next(d.glob("*.zip"), None)
         return "Label package ready: metadata, checks and evidence index, with a hash for every file." if z else ""
@@ -404,7 +421,7 @@ BUNDLE_TOOLS = ["scan.py", "comms.py", "brand.py", "export.py", "compass.py", "c
                 "evidence.py", "workbench.py"]
 BUNDLE_FILES = ["framework/rules.yaml", "framework/sources.yaml", "framework/coc-topics.yaml",
                 "framework/compass/targets.yaml", "framework/compass/crosswalk.yaml",
-                "framework/serious-games/criteria.yaml", "framework/data/profile.yaml",
+                "framework/serious-games/criteria.yaml", "framework/eu-content/criteria.yaml", "framework/data/profile.yaml",
                 "framework/data/evidence-ontology.yaml", "templates/csef.yaml", "templates/event-catalogue.yaml",
                 "brand/svg/csef-lockup-on-light.svg", "brand/svg/csef-mark-on-light.svg", "brand/web/favicon.svg"]
 EXAMPLE_FILES = {  # the "Try the example" button: fictional Garden of Numbers

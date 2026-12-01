@@ -78,6 +78,9 @@ def build(tmp: Path) -> dict:
     # Label teams: pre-check, metadata and a package.
     run("tooling/precheck.py", "--repo", "examples/compliant-game", "--out-dir", tmp / "pre", "--formats", "html")
     made["precheck"] = copy(tmp / "pre" / "precheck.html", "labels/precheck.html")
+    run("tooling/precheck.py", "--repo", "examples/compliant-game", "--set", "eu-content", "--out-dir", tmp / "eu",
+        "--formats", "html")
+    made["eucontent"] = copy(tmp / "eu" / "eu-content.html", "labels/eu-content.html")
     run("tooling/metadata.py", "--repo", "examples/compliant-game", "--out-dir", tmp / "md")
     for f in ("sg-mdf.json", "sg-mdf.xml", "lrmi.jsonld"):
         made[f] = copy(tmp / "md" / f, f"labels/{f}")
@@ -143,6 +146,8 @@ def page(made: dict) -> str:
          "Garden of Numbers, prepared for a serious-game quality label.",
          [("Serious-game pre-check", "22 quality criteria: ready, partial, missing or CSEF issue.",
            [("precheck", "Pre-check")]),
+          ("EU content criteria", "The 8 criteria schools use from the EU guidelines, as a profile with no total.",
+           [("eucontent", "EU criteria")]),
           ("Metadata", "The product description in SG-MDF (DIN SPEC 91380) and schema.org LearningResource.",
            [("sg-mdf.json", "SG-MDF"), ("sg-mdf.xml", "SG-MDF"), ("lrmi.jsonld", "schema.org")]),
           ("Label package", "Metadata, findings, pre-check, evidence index and hashes, in one zip.",

@@ -40,6 +40,7 @@ Rules that apply to every product used by minors, whatever its profile.
 | [CORE-CHT-15](#core-cht-15-bullying-between-children-follows-the-schools-procedure-or-a-default-one) | Bullying between children follows the school's procedure, or a default one | SHOULD | 2 | mixed |
 | [CORE-CNT-01](#core-cnt-01-asset-provenance-and-licences-recorded) | Asset provenance and licences recorded | SHOULD | 3 | manual |
 | [CORE-CNT-02](#core-cnt-02-age-rating-self-assessment) | Age rating self-assessment | SHOULD | 3 | manual |
+| [CORE-CNT-03](#core-cnt-03-teachers-know-what-they-may-do-with-the-content) | Teachers know what they may do with the content | SHOULD | 2 | manual |
 | [CORE-COM-01](#core-com-01-no-advertising-or-ad-tracking-sdks) | No advertising or ad tracking SDKs | MUST | 1 | static |
 | [CORE-COM-02](#core-com-02-third-party-analytics-and-session-recording-reviewed) | Third-party analytics and session recording reviewed | SHOULD | 2 | static |
 | [CORE-COM-03](#core-com-03-no-dark-patterns) | No dark patterns | MUST | 1 | mixed |
@@ -83,9 +84,11 @@ Rules that apply to every product used by minors, whatever its profile.
 | [CORE-DES-06](#core-des-06-celebrations-are-short-and-proportional) | Celebrations are short and proportional | SHOULD | 3 | static |
 | [CORE-DES-07](#core-des-07-no-colour-psychology-claims) | No colour-psychology claims | SHOULD | 3 | manual |
 | [CORE-DES-08](#core-des-08-families-and-lives-are-shown-without-one-default-model) | Families and lives are shown without one default model | SHOULD | 3 | manual |
+| [CORE-DES-09](#core-des-09-engagement-comes-from-the-learning-task) | Engagement comes from the learning task | SHOULD | 2 | manual |
 | [CORE-GOV-01](#core-gov-01-product-declares-its-csef-manifest) | Product declares its CSEF manifest | MUST | 1 | manifest |
 | [CORE-GOV-02](#core-gov-02-legal-scope-of-the-eu-kids-act-is-assessed-and-recorded) | Legal scope of the EU KIDS Act is assessed and recorded | SHOULD | 2 | manifest |
 | [CORE-GOV-03](#core-gov-03-child-rights-impact-assessment) | Child rights impact assessment | SHOULD | 3 | manual |
+| [CORE-GOV-04](#core-gov-04-price-total-cost-and-continuity-are-clear-to-schools) | Price, total cost and continuity are clear to schools | SHOULD | 2 | manual |
 | [CORE-INT-01](#core-int-01-country-rules-are-configuration-not-code) | Country rules are configuration, not code | SHOULD | 3 | mixed |
 | [CORE-INT-02](#core-int-02-schools-can-take-their-data-and-leave) | Schools can take their data and leave | SHOULD | 2 | manual |
 | [CORE-INT-03](#core-int-03-sign-in-and-rosters-come-from-the-school-with-the-minimum-data) | Sign-in and rosters come from the school, with the minimum data | SHOULD | 3 | manual |
@@ -497,11 +500,11 @@ Rules that apply to every product used by minors, whatever its profile.
 
 **Requirement.** Every image, sound, font and AI-generated asset has a recorded source, licence, author and, for AI assets, the model used.
 
-**Why.** Copyright compliance and AI Act Art. 50 marking of generated content.
+**Why.** Copyright compliance (InfoSoc Directive) and AI Act Art. 50 marking of generated content.
 
 **How to improve.** Keep an assets/PROVENANCE.csv and check it in CI.
 
-**Sources.** [AIA](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+**Sources.** [AIA](https://eur-lex.europa.eu/eli/reg/2024/1689/oj), [COPY-INFOSOC](https://eur-lex.europa.eu/eli/dir/2001/29/oj)
 
 ### CORE-CNT-02: Age rating self-assessment
 
@@ -514,6 +517,18 @@ Rules that apply to every product used by minors, whatever its profile.
 **How to improve.** Run a PEGI-style self-assessment and publish the resulting age and descriptors.
 
 **Sources.** [PEGI](https://pegi.info), [KIDS](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0681)
+
+### CORE-CNT-03: Teachers know what they may do with the content
+
+**SHOULD** · Level 2 (Forward-compliant) · Age bands: all · Detection: manual · Effort: low
+
+**Requirement.** The licence terms say, in plain words, what teachers and learners may do with the content: show it in class, use it offline, put it on the school's learning platform, print it, adapt it and share it with colleagues. What teachers and learners create in the product stays theirs, and they can take it with them. Third-party and open content keeps its licence and credit, and AI-generated content is labelled as such.
+
+**Why.** Legal compliance is one of the eight EU quality criteria for digital education content. The guidelines warn that teachers cannot freely copy, adapt or share content just because it is used in a school, and ask for licence terms that are easy to understand and that leave what teachers and learners create in their hands. The EU teaching exception (DSM Directive Art. 5) applies differently in each Member State and can be limited where licences are offered, so clear licence terms matter. Copyright and related rights rest on the InfoSoc Directive.
+
+**How to improve.** Add a "What you can do with this content" page with a short yes or no list, mark open content with its Creative Commons licence, and include learners' and teachers' own work in the export (CORE-INT-02).
+
+**Sources.** [EU-DEC](https://op.europa.eu/en/publication-detail/-/publication/1fa0183b-dbbe-11f0-8da2-01aa75ed71a1/language-en), [COPY-DSM](https://eur-lex.europa.eu/eli/dir/2019/790/oj), [COPY-INFOSOC](https://eur-lex.europa.eu/eli/dir/2001/29/oj)
 
 ### CORE-COM-01: No advertising or ad tracking SDKs
 
@@ -1031,6 +1046,18 @@ Rules that apply to every product used by minors, whatever its profile.
 
 **Sources.** [UNCRC-GC25](https://www.ohchr.org/en/documents/general-comments-and-recommendations/general-comment-no-25-2021-childrens-rights-relation), [EU-DEC](https://op.europa.eu/en/publication-detail/-/publication/1fa0183b-dbbe-11f0-8da2-01aa75ed71a1/language-en), [ET4G2](https://www.unicef.org/digitaleducation/edtech-for-good)
 
+### CORE-DES-09: Engagement comes from the learning task
+
+**SHOULD** · Level 2 (Forward-compliant) · Age bands: all · Detection: manual · Effort: medium
+
+**Requirement.** Learners stay engaged because the learning task is worth doing: they think, try, discuss and reflect; they get a challenge at the right level; they can choose topics or ways to show what they learned; they can create and work together. Points, badges and challenges, where used, add to this and do not replace it (A-MOT rules). The team checks engagement by asking learners and teachers and by looking at learning, not at time spent in the product.
+
+**Why.** Engaging learning experiences are one of the eight EU quality criteria for digital education content: the guidelines ask for content that makes learners think, do, discuss and reflect, offers choice and collaboration, adapts difficulty, and keeps badges in support of intrinsic motivation. Meta-analyses find that tangible, expected rewards can lower intrinsic motivation, and that autonomous motivation goes with better learning and well-being.
+
+**How to improve.** For each activity, write down what the learner thinks about or makes, add at least one choice and one moment of reflection or discussion, and ask a class what they enjoyed and what they learned.
+
+**Sources.** [EU-DEC](https://op.europa.eu/en/publication-detail/-/publication/1fa0183b-dbbe-11f0-8da2-01aa75ed71a1/language-en), [R-DECI1999](https://depts.washington.edu/techdocs/papers/deciExtrinsicRewardsAndIntrinsicMotivation99.pdf), [R-HOWARD2021](https://acuresearchbank.acu.edu.au/item/8w8z7/student-motivation-and-associated-outcomes-a-meta-analysis-from-self-determination-theory), [R-SAILER2020](https://link.springer.com/article/10.1007/s10648-019-09498-w)
+
 ### CORE-GOV-01: Product declares its CSEF manifest
 
 **MUST** · Level 1 (Legal baseline) · Age bands: all · Detection: manifest · Effort: low
@@ -1066,6 +1093,18 @@ Rules that apply to every product used by minors, whatever its profile.
 **How to improve.** Extend the DPIA with a child rights section (templates/dpia-starter.md, part C).
 
 **Sources.** [DSA-G28](https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-protection-minors), [UNCRC-GC25](https://www.ohchr.org/en/documents/general-comments-and-recommendations/general-comment-no-25-2021-childrens-rights-relation), [EUKO](https://www.lse.ac.uk/media-and-communications/research/research-projects/eu-kids-online)
+
+### CORE-GOV-04: Price, total cost and continuity are clear to schools
+
+**SHOULD** · Level 2 (Forward-compliant) · Age bands: all · Detection: manual · Effort: low
+
+**Requirement.** Schools can see, before they buy, what the product costs and for how long it will be there. The pricing structure is published (per school, per class or per user) with what it includes: updates, support, training and phase-out. Paid add-ons, limits on exporting learners' work and other extra costs are named up front, so a school can build a total cost of ownership table. A free trial or pilot is possible. A free version says how it is funded and does not live on advertising, learner data or in-app purchases. Schools hear about price changes before they renew, and about the end of the product early enough to export their data and finish the school year.
+
+**Why.** Financial viability is one of the eight EU quality criteria for digital education content: the guidelines ask schools to compile a total cost of ownership, to watch for hidden costs and export limits, and to ask how free resources are funded. Leaving out the price or the main conditions of a purchase can be a misleading omission under the Unfair Commercial Practices Directive (Art. 7). Under the Data Act, switching charges for data processing services are prohibited from 12 January 2027 (CORE-INT-02).
+
+**How to improve.** Publish a one-page price sheet with what is included and what costs extra, offer a pilot licence, and add to the contract how much notice the school gets before price changes and before the product ends.
+
+**Sources.** [EU-DEC](https://op.europa.eu/en/publication-detail/-/publication/1fa0183b-dbbe-11f0-8da2-01aa75ed71a1/language-en), [UCPD](https://eur-lex.europa.eu/eli/dir/2005/29/oj), [DATA-ACT](https://eur-lex.europa.eu/eli/reg/2023/2854/oj)
 
 ### CORE-INT-01: Country rules are configuration, not code
 

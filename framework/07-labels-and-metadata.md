@@ -6,7 +6,8 @@ these facts in `csef.yaml` and in its scan results. This guide shows how to turn
 
 There are two tools:
 
-- `tooling/precheck.py` checks a serious game against published quality criteria and says what is missing.
+- `tooling/precheck.py` checks a product against published quality criteria and says what is missing: the
+  serious-game criteria (section 1) or the EU quality criteria for digital education content (section 2).
 - `tooling/metadata.py` exports the product description in standard formats and bundles everything into a
   package for a label or catalogue.
 
@@ -61,7 +62,46 @@ Each criterion gets a status:
 The label's own test rules are not public. Treat the pre-check as preparation, and ask the label body what it
 assesses before you apply.
 
-## 2. The metadata export
+## 2. The EU content criteria pre-check
+
+Schools in the EU have their own checklist: the eight quality criteria of the EU guidelines for teachers and
+educators, *Making informed choices on digital education content* (2025). The guidelines are advice, not law,
+and they are written for teachers and school leaders. Schools use them to choose content, so a product should
+answer each criterion. CSEF maps them in `framework/eu-content/criteria.yaml`; the table with every rule is in
+[eu-content/README.md](eu-content/README.md).
+
+| Group | Criterion | What CSEF uses |
+|---|---|---|
+| In the classroom | Pedagogical fit and curriculum alignment | Compass EDU-01, EDU-02, EDU-04, and a statement |
+| In the classroom | Engaging learning experiences | CORE-DES-09, the A-MOT rules, C-ENG-02 and C-ENG-04, and a statement |
+| In the classroom | Design, accessibility and inclusion | The CORE-ACC rules, CORE-DES-01, CORE-DES-08, Compass EDU-05 |
+| Shared | Reliability | AI disclosure and testing, asset provenance, vulnerability handling, and a statement |
+| Shared | Impact and assessment | Compass EDU-03 at Tested, the assessment rules, and a statement |
+| In the school | Legal compliance | Data protection, AI, contact safety, CORE-CNT-01 and CORE-CNT-03 (licences) |
+| In the school | Technical interoperability | The CORE-INT rules |
+| In the school | Financial viability | CORE-GOV-04 (price, total cost, continuity), no advertising, adult-facing purchases |
+
+The guidelines suggest a radar chart. The pre-check shows a profile instead: one row per criterion and no
+total, so nobody reads an area as a score. Where the guidelines and CSEF pull apart (leaderboards, for
+example), the report shows both, and for under-18s the CSEF rule applies.
+
+Statements go in a `content_quality` block, in the same form as the serious-game statements:
+
+```yaml
+content_quality:
+  claims:
+    DEC-PED: {statement: "Learning goals and curriculum links are in the teacher guide.", evidence: [docs/teacher-guide.md]}
+    DEC-IMP: {statement: "Pilot with three classes, pre and post test.", evidence: [docs/pilot-report.md]}
+```
+
+```bash
+python3 tooling/precheck.py --repo . --set eu-content --findings csef-report/findings.json \
+        --compass csef-compass/compass.json --out-dir csef-eu-content
+```
+
+The Workbench runs it too: tick **EU content criteria**.
+
+## 3. The metadata export
 
 ```bash
 python3 tooling/metadata.py --repo . --out-dir csef-metadata            # sg-mdf.json, sg-mdf.xml, lrmi.jsonld
@@ -87,7 +127,7 @@ allowed values for the selection lists are in Annex A of the DIN SPEC, a free do
 (https://doi.org/10.31030/2853739). CSEF does not copy them and accepts free text; use the DIN values where
 they fit. Do not commit a copy of the DIN SPEC to your repository: its licence does not allow it.
 
-## 3. The label package
+## 4. The label package
 
 ```bash
 python3 tooling/metadata.py --repo . --package --findings csef-report/findings.json \
@@ -100,7 +140,7 @@ One zip with:
 |---|---|
 | `metadata/` | `sg-mdf.json`, `sg-mdf.xml`, `lrmi.jsonld` |
 | `csef/` | `findings.json` (and `compass.json` when given) |
-| `precheck/` | the serious-game pre-check in Markdown, HTML and JSON |
+| `precheck/` | the serious-game pre-check and the EU content criteria pre-check, in Markdown, HTML and JSON |
 | `evidence/index.json` | every piece of evidence cited, with path or link; `--include-evidence` copies local files |
 | `MANIFEST.json` | files with SHA-256 hashes, tool and framework versions, missing SG-MDF fields |
 | `README.txt` | what each file is |
@@ -108,7 +148,7 @@ One zip with:
 The package holds no learner data. Read the evidence files before you include them: design documents can
 hold names or internal details you do not want to share.
 
-## 4. Other labels
+## 5. Other labels
 
 The same package answers more than one label. The Compass crosswalk already links CSEF evidence to the EU
 guidelines on digital education content, Swedish Edtech's Kvalitetsportfolio and UNICEF's EdTech for Good

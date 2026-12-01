@@ -215,7 +215,7 @@ CSEF Level 3 (Best practice) rules come from research on how children learn, att
 - **Design.** Meta-analysis, 128 experiments.
 - **Key finding.** Expected tangible rewards lowered intrinsic motivation (d = -0.36), more in children; informational feedback raised it (+0.33).
 - **Limits.** Lab tasks; effects depend on how rewards are given.
-- **Rules citing it.** `CORE-DAT-23`, `C-ENG-04`, `A-MOT-01`, `A-MOT-02`
+- **Rules citing it.** `CORE-DAT-23`, `C-ENG-04`, `CORE-DES-09`, `A-MOT-01`, `A-MOT-02`
 - **Link.** [https://depts.washington.edu/techdocs/papers/deciExtrinsicRewardsAndIntrinsicMotivation99.pdf](https://depts.washington.edu/techdocs/papers/deciExtrinsicRewardsAndIntrinsicMotivation99.pdf)
 
 ### Hanus, M. D. and Fox, J. (2015). Assessing the effects of gamification in the classroom. Computers & Education 80
@@ -248,7 +248,7 @@ CSEF Level 3 (Best practice) rules come from research on how children learn, att
 - **Design.** Meta-analysis.
 - **Key finding.** Cognitive gains robust (g = 0.49); motivational and behavioural gains vanish in rigorous studies; competition plus collaboration beats competition alone.
 - **Limits.** Heterogeneous designs.
-- **Rules citing it.** `C-ENG-02`, `A-MOT-01`, `A-MOT-03`
+- **Rules citing it.** `C-ENG-02`, `CORE-DES-09`, `A-MOT-01`, `A-MOT-03`
 - **Link.** [https://link.springer.com/article/10.1007/s10648-019-09498-w](https://link.springer.com/article/10.1007/s10648-019-09498-w)
 
 ### Radesky, J. et al. (2022). Prevalence and characteristics of manipulative design in mobile applications used by children. JAMA Network Open
@@ -281,7 +281,7 @@ CSEF Level 3 (Best practice) rules come from research on how children learn, att
 - **Design.** Meta-analysis, 344 samples, 223,209 students.
 - **Key finding.** Intrinsic motivation linked to success and well-being; external pressure to lower well-being.
 - **Limits.** Correlational.
-- **Rules citing it.** `A-MOT-04`
+- **Rules citing it.** `CORE-DES-09`, `A-MOT-04`
 - **Link.** [https://acuresearchbank.acu.edu.au/item/8w8z7/student-motivation-and-associated-outcomes-a-meta-analysis-from-self-determination-theory](https://acuresearchbank.acu.edu.au/item/8w8z7/student-motivation-and-associated-outcomes-a-meta-analysis-from-self-determination-theory)
 
 ### Cerasoli, C. P., Nicklin, J. M. and Ford, M. T. (2014). Intrinsic motivation and extrinsic incentives jointly predict performance: a 40-year meta-analysis. Psychological Bulletin 140(2)

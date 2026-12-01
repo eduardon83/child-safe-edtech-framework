@@ -1,0 +1,135 @@
+# EU quality criteria for digital education content, mapped to CSEF.
+#
+# Basis: European Commission (2025), "Making informed choices on digital education content: EU guidelines for
+# teachers and educators" (source EU-DEC), Section 2. The guidelines are non-binding and written for teachers
+# and school leaders; providers are a secondary audience. Each criterion is paraphrased here; read the
+# guidelines for the full text (CC BY 4.0).
+#
+# The guidelines suggest a radar chart. CSEF shows a profile instead: one row per criterion and no total,
+# so nobody reads an area as a score.
+#
+# Groups follow the guidelines: teachers usually start with the classroom criteria, school leaders with the
+# school criteria, and impact and reliability are a shared responsibility.
+#
+# Fields
+#   id          DEC-PED, DEC-ENG ... (the short codes of framework/compass/crosswalk.yaml)
+#   group       classroom | shared | school
+#   aspect      the criterion's name in the guidelines
+#   asks        what the guidelines look for (paraphrased)
+#   coverage    how much CSEF already checks: covered | partial | declaration | tension
+#   rules       CSEF rules whose scan results count for this criterion (only rules in scope count)
+#   compass     Compass targets whose document level counts, with the minimum level (2 Designed, 3 Tested)
+#   declare     true when the team must add a statement with evidence in csef.yaml (content_quality.claims)
+#   evidence    kinds of evidence that fit
+#   csef_note   where CSEF is stricter for children; for under-18s the CSEF rule applies
+
+version: "0.1"
+basis: EU-DEC
+status: draft
+
+criteria:
+  # ------------------------------------------------------------------ classroom
+  - id: DEC-PED
+    group: classroom
+    aspect: Pedagogical fit and curriculum alignment
+    asks: >-
+      Clear learning goals linked to the curriculum, a structured progression, feedback and different paths for
+      different learners. The product says which pedagogical principles it follows, which goals it targets and
+      how its adaptivity works.
+    coverage: partial
+    rules: [B-EVL-04]
+    compass: {EDU-01: 2, EDU-02: 2, EDU-04: 2}
+    declare: true
+    evidence: [curriculum map, teacher guide, design document]
+
+  - id: DEC-ENG
+    group: classroom
+    aspect: Engaging learning experiences
+    asks: >-
+      Learners think, do, discuss and reflect; they can choose topics and ways to show what they learned,
+      create their own content and work together. Difficulty adapts to the learner. Badges and challenges
+      add to intrinsic motivation and do not replace it. Learners are asked whether they enjoy it.
+    coverage: tension
+    rules: [CORE-DES-09, A-MOT-01, A-MOT-02, A-MOT-04, C-ENG-02, C-ENG-04, CORE-DAT-23]
+    declare: true
+    evidence: [playtest, learner survey, design document]
+    csef_note: >-
+      The guidelines mention leaderboards. For children, CSEF keeps them inside the class, with nicknames and a
+      teacher switch (C-ENG-02), and measures engagement by learning, never by time in the product
+      (CORE-DAT-23, CORE-DES-09).
+
+  - id: DEC-ACC
+    group: classroom
+    aspect: Design, accessibility and inclusion
+    asks: >-
+      Works for every learner and on every device the school uses: text-to-speech, font and contrast settings,
+      subtitles, several ways to interact, other languages, offline or low-bandwidth use. Meets EN 301 549.
+      Learners see themselves represented, without stereotypes.
+    coverage: covered
+    rules: [CORE-ACC-01, CORE-ACC-02, CORE-ACC-03, CORE-ACC-04, CORE-ACC-05, CORE-DES-01, CORE-DES-08]
+    compass: {EDU-05: 2}
+    declare: false
+    evidence: [accessibility statement, audit]
+
+  # ------------------------------------------------------------------ shared
+  - id: DEC-REL
+    group: shared
+    aspect: Reliability
+    asks: >-
+      Accurate, current content from a source teachers can trust, that works without crashes. AI-generated
+      content is labelled and checked for bias. Issues can be reported and changes show in a version history.
+    coverage: partial
+    rules: [CORE-AI-03, CORE-AI-09, CORE-CNT-01, CORE-DES-04, CORE-SEC-05]
+    compass: {TRN-05: 2}
+    declare: true
+    evidence: [subject expert review, version history, issue process]
+
+  - id: DEC-IMP
+    group: shared
+    aspect: Impact and assessment
+    asks: >-
+      Backed by research or classroom trials, with measurable learning and not only engagement. Supports
+      formative assessment and reflection. Analytics help teachers act, go beyond scores and comply with the
+      GDPR.
+    coverage: partial
+    rules: [A-ASM-01, B-EVL-03, B-EVL-04, CORE-DAT-04, CORE-DAT-22]
+    compass: {EDU-03: 3}
+    declare: true
+    evidence: [study, pilot report]
+
+  # ------------------------------------------------------------------ school
+  - id: DEC-LEG
+    group: school
+    aspect: Legal compliance
+    asks: >-
+      Complies with the GDPR, the AI Act and copyright law. A data processing agreement is available. Webcams,
+      chat and links to unknown sites are safe, necessary and age-appropriate. Licence terms are easy to
+      understand, and what teachers and learners create stays theirs. Follows the BIK+ strategy.
+    coverage: covered
+    rules: [CORE-GOV-01, CORE-DAT-01, CORE-DAT-02, CORE-DAT-03, CORE-DAT-10, CORE-AI-03, CORE-SAF-05,
+            CORE-CNT-01, CORE-CNT-03]
+    declare: false
+    evidence: [data processing agreement, licence terms, CSEF report]
+
+  - id: DEC-INT
+    group: school
+    aspect: Technical interoperability
+    asks: >-
+      Fits the school's learning platform and sign-in, works on any device and operating system, exports and
+      imports data and follows open standards (1EdTech, xAPI), so the school is not locked in.
+    coverage: covered
+    rules: [CORE-INT-01, CORE-INT-02, CORE-INT-03, CORE-INT-04]
+    declare: false
+    evidence: [integration guide, export schema]
+
+  - id: DEC-FIN
+    group: school
+    aspect: Financial viability
+    asks: >-
+      Clear pricing and a total cost of ownership (licence, training, support, phase-out), no hidden add-ons or
+      limits on exporting learners' work, a lifespan beyond one school year, and a trial or pilot. "Free"
+      products say how they are funded and do not live on ads, learner data or in-app purchases.
+    coverage: covered
+    rules: [CORE-GOV-04, CORE-COM-01, CORE-COM-04, CORE-INT-02]
+    declare: false
+    evidence: [price list, total cost table, contract]

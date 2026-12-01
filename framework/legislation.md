@@ -2,7 +2,7 @@
 
 This page lists every legal and policy source behind the Child-Safe EdTech Framework (CSEF): what it is, its status, the provisions that matter for EdTech used by children, and which CSEF rules rely on it.
 
-> Status as of **22 November 2026**. Each source has a `verified` date in `framework/sources.yaml`. Proposals are not law. This page is not legal advice.
+> Status as of **1 December 2026**. Each source has a `verified` date in `framework/sources.yaml`. Proposals are not law. This page is not legal advice.
 
 ## How sources map to compliance levels
 
@@ -21,15 +21,17 @@ This page lists every legal and policy source behind the Child-Safe EdTech Frame
 | **EPRIV** Directive 2002/58/EC, ePrivacy Directive (cookies and terminal equipment) | law | In force (transposed nationally) | 3 | 0 |
 | **DSA** Regulation (EU) 2022/2065, Digital Services Act | law | Fully applicable since 17 Feb 2024 | 9 | 2 |
 | **AIA** Regulation (EU) 2024/1689, Artificial Intelligence Act | law | Prohibitions (Art. 5) and AI literacy (Art. 4) apply since 2 Feb 2025 | 17 | 3 |
-| **UCPD** Directive 2005/29/EC, Unfair Commercial Practices Directive | law | In force (transposed nationally) | 9 | 3 |
+| **UCPD** Directive 2005/29/EC, Unfair Commercial Practices Directive | law | In force (transposed nationally) | 10 | 3 |
 | **EAA** Directive (EU) 2019/882, European Accessibility Act | law | Applies since 28 Jun 2025 | 4 | 1 |
 | **CRA** Regulation (EU) 2024/2847, Cyber Resilience Act | law | Reporting obligations from 11 Sep 2026 | 1 | 0 |
-| **DATA-ACT** Regulation (EU) 2023/2854 (Data Act), Chapter VI: switching between data processing services | law | In force 11 Jan 2024; applies from 12 Sep 2025 | 1 | 0 |
+| **DATA-ACT** Regulation (EU) 2023/2854 (Data Act), Chapter VI: switching between data processing services | law | In force 11 Jan 2024; applies from 12 Sep 2025 | 2 | 0 |
 | **CJEU-ART9** CJEU (Grand Chamber), C-184/20, OT v Vyriausioji tarnybinės etikos komisija, 1 Aug 2022 (EU:C:2022:601); see also C-252/21, Meta Platforms v Bundeskartellamt, 4 Jul 2023 | law | Case law | 1 | 0 |
 | **VAW-DIR** Directive (EU) 2024/1385 on combating violence against women and domestic violence | law | In force 13 Jun 2024; transposition by 14 Jun 2027 | 1 | 0 |
 | **CRD** Directive 2011/83/EU, Consumer Rights Directive | law | In force (transposed nationally) | 2 | 0 |
 | **UCTD** Council Directive 93/13/EEC on unfair terms in consumer contracts | law | In force (transposed nationally) | 1 | 0 |
 | **CJEU-SRB** CJEU, C-413/23 P, EDPS v Single Resolution Board, 4 Sep 2025 (EU:C:2025:645) | law | Case law | 3 | 0 |
+| **COPY-INFOSOC** Directive 2001/29/EC on the harmonisation of certain aspects of copyright and related rights in the information society (InfoSoc Directive) | law | In force (transposed nationally) | 2 | 0 |
+| **COPY-DSM** Directive (EU) 2019/790 on copyright and related rights in the Digital Single Market (DSM Directive) | law | In force (transposition deadline 7 Jun 2021) | 1 | 0 |
 | **AIA-OMNIBUS** Digital Omnibus on AI: Regulation amending the AI Act (reported as Regulation (EU) 2026/1744) | law | Adopted by Parliament 16 Jun 2026 and Council 29 Jun 2026; published in the Official Journal 24 Jul 2026; in force 27 Jul 2026 (political agreement 7 May 2026) | 4 | 1 |
 | **KIDS** Proposal for a Regulation: EU KIDS Act (Keeping Internet Digital Spaces Accountable and Trustworthy), COM(2026) 681 | proposal | Commission proposal of 17 Sep 2026 (2026/0286 COD) | 59 | 9 |
 | **DFA** Digital Fairness Act (proposal replacing the Unfair Commercial Practices Directive) | proposal | Proposed 11 Nov 2026 as COM(2026) 1100, procedure 2026/0356(COD), a regulation replacing the UCPD. Would apply 12 months after entry into force | 15 | 3 |
@@ -45,7 +47,7 @@ This page lists every legal and policy source behind the Child-Safe EdTech Frame
 | **WP216** Article 29 Working Party, Opinion 05/2014 on Anonymisation Techniques (WP216) | guidance | Adopted 10 Apr 2014; endorsed by the EDPB. Aggregation and k-anonymity fail when groups are small or every member shares the same value | 2 | 0 |
 | **DIGCOMP3** DigComp 3.0: European Digital Competence Framework, fifth edition (JRC144121). Cosgrove, J. and Cachia, R., Joint Research Centre | guidance | Published 27 Nov 2025. 5 areas, 21 competences, 4 proficiency levels, AI integrated across all competences | 0 | 24 |
 | **AILIT** Empowering Learners for the Age of AI: an AI Literacy Framework for Primary and Secondary Education (AILit), European Commission and OECD | guidance | Final version presented 18 Jun 2026. 4 domains (Engage, Create, Manage, Shape AI), 19 competences, learner expectations at basic, intermediate and advanced levels | 0 | 20 |
-| **EU-DEC** European Commission (2025). Making informed choices on digital education content: EU guidelines for teachers and educators | guidance | Manuscript completed Oct 2025; launched 5 Mar 2026 | 1 | 4 |
+| **EU-DEC** European Commission (2025). Making informed choices on digital education content: EU guidelines for teachers and educators | guidance | Manuscript completed Oct 2025; launched 5 Mar 2026 | 4 | 4 |
 | **EDPB-DSAGDPR** EDPB Guidelines 3/2025 on the interplay between the DSA and the GDPR | guidance | Adopted 11 Sep 2025 for public consultation (closed 31 Oct 2025) | 1 | 0 |
 | **CPC-VC** CPC Network: Key Principles on In-game Virtual Currencies (21 March 2025) | guidance | Published 21 Mar 2025 by the EU consumer protection authorities (CPC Network), coordinated by the Commission | 6 | 1 |
 | **CPC-JS** CPC Network: Joint Statement on Stronger Consumer Protection in Video Games across the EU Single Market (30 September 2026) | guidance | Adopted 30 Sep 2026 together with coordinated actions against nine game companies | 5 | 0 |
@@ -200,7 +202,7 @@ Consumer protection against misleading and aggressive practices.
 
 **In CSEF.** Level 1 rules on purchases, disguised advertising and dark patterns; will be replaced or amended by the Digital Fairness Act.
 
-**Rules citing it.** `CORE-COM-03`, `CORE-COM-04`, `A-ECO-02`, `A-ECO-03`, `CORE-COM-05`, `CORE-COM-06`, `CORE-COM-07`, `CORE-COM-09`, `CORE-AI-11`
+**Rules citing it.** `CORE-GOV-04`, `CORE-COM-03`, `CORE-COM-04`, `A-ECO-02`, `A-ECO-03`, `CORE-COM-05`, `CORE-COM-06`, `CORE-COM-07`, `CORE-COM-09`, `CORE-AI-11`
 
 **Compass targets citing it.** `INF-03`, `SAF-05`, `TRN-04`
 
@@ -263,7 +265,7 @@ wherever the provider is established.
 
 **In CSEF.** Level 2 basis for schools being able to take their data and leave.
 
-**Rules citing it.** `CORE-INT-02`
+**Rules citing it.** `CORE-GOV-04`, `CORE-INT-02`
 
 **Link.** [https://eur-lex.europa.eu/eli/reg/2023/2854/oj](https://eur-lex.europa.eu/eli/reg/2023/2854/oj)
 
@@ -324,6 +326,46 @@ EU minimum rules on violence against women, including cyber violence.
 **Rules citing it.** `CORE-DAT-20`, `CORE-DAT-24`, `B-DAT-01`
 
 **Link.** [https://curia.europa.eu/juris/liste.jsf?num=C-413/23%20P](https://curia.europa.eu/juris/liste.jsf?num=C-413/23%20P)
+
+### Directive 2001/29/EC on the harmonisation of certain aspects of copyright and related rights in the information society (InfoSoc Directive)
+
+*Id `COPY-INFOSOC` · law · EU · verified 2026-12-01*
+
+The EU copyright framework for digital content.
+
+**Status.** In force (transposed nationally). Exclusive rights of reproduction, communication to the public and distribution (Art. 2 to 4), with optional exceptions such as illustration for teaching (Art. 5(3)(a)).
+
+**Provisions that matter for EdTech.**
+
+- Art. 2 to 4: reproduction, communication to the public and distribution need the rightholder's permission.
+- Art. 5(3)(a): Member States may allow use for illustration for teaching, with the source credited.
+
+**In CSEF.** Asset provenance (CORE-CNT-01) and plain licence terms for teachers (CORE-CNT-03).
+
+**Rules citing it.** `CORE-CNT-01`, `CORE-CNT-03`
+
+**Link.** [https://eur-lex.europa.eu/eli/dir/2001/29/oj](https://eur-lex.europa.eu/eli/dir/2001/29/oj)
+
+### Directive (EU) 2019/790 on copyright and related rights in the Digital Single Market (DSM Directive)
+
+*Id `COPY-DSM` · law · EU · verified 2026-12-01*
+
+Copyright rules for the digital single market, with a teaching exception.
+
+**Status.** In force (transposition deadline 7 Jun 2021). Art. 5: mandatory exception for digital and cross-border teaching under the responsibility of an educational establishment, which Member States may limit where suitable licences are available. Art. 4: text and data mining, with an opt-out for rightholders.
+
+**Provisions that matter for EdTech.**
+
+- Art. 5: schools may use works digitally for teaching, on their premises or on a secure platform, under their
+  responsibility. Member States can limit this where licences are easy to get, so it differs by country.
+- Art. 4: text and data mining is allowed unless the rightholder opts out. This matters for AI tools trained on
+  content.
+
+**In CSEF.** Plain licence terms for teachers (CORE-CNT-03).
+
+**Rules citing it.** `CORE-CNT-03`
+
+**Link.** [https://eur-lex.europa.eu/eli/dir/2019/790/oj](https://eur-lex.europa.eu/eli/dir/2019/790/oj)
 
 ## Adopted, applying later
 
@@ -593,15 +635,15 @@ European Commission and OECD framework for AI literacy in primary and secondary 
 
 ### European Commission (2025). Making informed choices on digital education content: EU guidelines for teachers and educators
 
-*Id `EU-DEC` · guidance · EU · verified 2026-11-14*
+*Id `EU-DEC` · guidance · EU · verified 2026-12-01*
 
 Commission guidelines that help teachers judge digital education content against 8 quality criteria.
 
-**Status.** Manuscript completed Oct 2025; launched 5 Mar 2026. Eight quality criteria (pedagogical fit and curriculum alignment, engaging learning experiences, design, accessibility and inclusion, reliability, impact and assessment, legal compliance, technical interoperability, financial viability); suggests a radar chart.
+**Status.** Manuscript completed Oct 2025; launched 5 Mar 2026. Non-binding, CC BY 4.0. Eight quality criteria in Section 2: pedagogical fit and curriculum alignment; engaging learning experiences; design, accessibility and inclusion; reliability; impact and assessment; legal compliance; technical interoperability; financial viability. Suggests a radar chart. Translations into all EU languages announced for 2026.
 
-**In CSEF.** Crosswalk target for the Compass dossier.
+**In CSEF.** All eight criteria are mapped to rules, Compass targets and statements in [eu-content/README.md](eu-content/README.md); `tooling/precheck.py --set eu-content` shows the profile. Crosswalk target for the Compass dossier.
 
-**Rules citing it.** `CORE-DES-08`
+**Rules citing it.** `CORE-GOV-04`, `CORE-CNT-03`, `CORE-DES-08`, `CORE-DES-09`
 
 **Compass targets citing it.** `EDU-01`, `EDU-02`, `EDU-03`, `EDU-05`
 

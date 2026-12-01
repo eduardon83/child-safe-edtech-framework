@@ -19,6 +19,7 @@ export const SITES = {
       { glob: "packs/*.yaml", kind: "yaml", group: "Packs", exclude: ["packs/_template.yaml"] },
       { glob: "framework/compass/targets.yaml", kind: "yaml", group: "Literacy Compass" },
       { glob: "framework/serious-games/criteria.yaml", kind: "yaml", group: "Labels" },
+      { glob: "framework/eu-content/criteria.yaml", kind: "yaml", group: "Labels" },
       { glob: "framework/questionnaire.yaml", kind: "yaml", group: "Questionnaire" },
       { glob: "framework/i18n/*.yaml", kind: "yaml", group: "Questionnaire translations" },
       { glob: "tooling/*.template.html", kind: "html", group: "Page text" },

@@ -72,6 +72,9 @@ rules:
     terms: [[scope, applicability, applies to], [regulation, law, kids act, legal]]
   CORE-GOV-03:
     terms: [[child rights, rights of the child, best interests], [impact assessment, risk assessment, assessment]]
+  CORE-GOV-04:
+    terms: [[price, pricing, cost, fee, total cost], [transparent, clear, published, in advance, notice, hidden]]
+    conflict: [hidden fee, price change without notice]
   CORE-DAT-01:
     terms: [[impact assessment, dpia, risk assessment], [data protection, personal data, privacy]]
   CORE-DAT-02:
@@ -251,6 +254,8 @@ rules:
   CORE-CNT-01: {skip: true}
   CORE-CNT-02:
     terms: [[age rating, age classification, age label, pegi, rating], [content, descriptor, assessment, criteria]]
+  CORE-CNT-03:
+    terms: [[licence, license, terms of use, copyright], [teacher, school, adapt, share, reuse, plain language, easy to understand]]
   A-ECO-01:
     terms: [[loot box, lootbox, random reward, randomised reward, randomized reward, gacha, mystery box, chance based, paid random], [prohibit, ban, not offer, never, shall not, must not, not available, not sell, "no"]]
     conflict: [loot box, lootbox, random reward, randomised item, randomized item, gacha, mystery box, paid random]
@@ -332,6 +337,8 @@ rules:
   CORE-DES-07: {skip: true}
   CORE-DES-08:
     terms: [[family, families, home life, daily life], [diverse, diversity, inclusive, all kinds, different shapes, not assume, stereotyp]]
+  CORE-DES-09:
+    terms: [[engag, motivat, interest], [learning, curiosity, choice, collaborat, reflect, intrinsic]]
   A-MOT-01:
     terms: [[reward, points, badges, coins, streaks, leaderboards], [stack, layers, too many, excessive, pile, number of rewards, learning, progress, effort, mastery]]
   A-MOT-02:

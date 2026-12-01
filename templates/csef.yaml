@@ -144,6 +144,13 @@ compass:
 #   claims:
 #     SG-03: {statement: "Paths open only when a task is solved.", evidence: [docs/design-document.md]}
 
+# Statements for the 8 EU quality criteria for digital education content (precheck.py --set eu-content).
+# Ids: DEC-PED, DEC-ENG, DEC-REL and DEC-IMP need a statement; the others come from CSEF rules.
+# content_quality:
+#   claims:
+#     DEC-PED: {statement: "Learning goals and curriculum links are in the teacher guide.", evidence: [docs/teacher-guide.md]}
+#     DEC-IMP: {statement: "Pilot with three classes, pre and post test.", evidence: [docs/pilot-report.md]}
+
 # Accepted gaps. A waiver needs a reason, a named approver and an expiry date.
 waivers: []
 #  - rule: CORE-SEC-03

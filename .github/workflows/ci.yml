@@ -38,6 +38,7 @@ jobs:
       - name: Serious-game pre-check and label package example
         run: |
           python3 tooling/precheck.py --repo examples/compliant-game --out-dir dist/example-precheck
+          python3 tooling/precheck.py --repo examples/compliant-game --set eu-content --out-dir dist/example-eu-content
           python3 tooling/metadata.py --repo examples/compliant-game --strict --out-dir dist/example-metadata
           python3 tooling/metadata.py --repo examples/compliant-game --package --out-dir dist/example-package
       - name: Policy questionnaire example kit

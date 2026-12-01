@@ -15,7 +15,7 @@
 #   effort      low | medium | high (used to prioritise the improvement list)
 #   detection   method: static | manifest | manual | mixed, plus patterns
 
-version: "0.14.1"
+version: "0.15.0"
 
 # Rules merged into others. Packs, waivers and csef-ignore comments that use an old id keep working:
 # the tools map it to the rule that replaced it.
@@ -89,6 +89,34 @@ rules:
       method: manual
 
   # ---------------------------------------------------------------- CORE: data protection
+  - id: CORE-GOV-04
+    title: Price, total cost and continuity are clear to schools
+    level: SHOULD
+    tier: 2
+    profiles: [core]
+    age_bands: [all]
+    requirement: >
+      Schools can see, before they buy, what the product costs and for how long it will be there. The pricing
+      structure is published (per school, per class or per user) with what it includes: updates, support,
+      training and phase-out. Paid add-ons, limits on exporting learners' work and other extra costs are named
+      up front, so a school can build a total cost of ownership table. A free trial or pilot is possible. A
+      free version says how it is funded and does not live on advertising, learner data or in-app purchases.
+      Schools hear about price changes before they renew, and about the end of the product early enough to
+      export their data and finish the school year.
+    rationale: >
+      Financial viability is one of the eight EU quality criteria for digital education content: the guidelines
+      ask schools to compile a total cost of ownership, to watch for hidden costs and export limits, and to ask
+      how free resources are funded. Leaving out the price or the main conditions of a purchase can be a
+      misleading omission under the Unfair Commercial Practices Directive (Art. 7). Under the Data Act,
+      switching charges for data processing services are prohibited from 12 January 2027 (CORE-INT-02).
+    improvement: >
+      Publish a one-page price sheet with what is included and what costs extra, offer a pilot licence, and
+      add to the contract how much notice the school gets before price changes and before the product ends.
+    effort: low
+    sources: [EU-DEC, UCPD, DATA-ACT]
+    detection:
+      method: manual
+
   - id: CORE-DAT-01
     title: DPIA before launch
     level: MUST
@@ -1361,10 +1389,10 @@ rules:
     requirement: >
       Every image, sound, font and AI-generated asset has a recorded source, licence, author and,
       for AI assets, the model used.
-    rationale: Copyright compliance and AI Act Art. 50 marking of generated content.
+    rationale: Copyright compliance (InfoSoc Directive) and AI Act Art. 50 marking of generated content.
     improvement: Keep an assets/PROVENANCE.csv and check it in CI.
     effort: low
-    sources: [AIA]
+    sources: [AIA, COPY-INFOSOC]
     detection:
       method: manual
 
@@ -1381,6 +1409,33 @@ rules:
     improvement: Run a PEGI-style self-assessment and publish the resulting age and descriptors.
     effort: low
     sources: [PEGI, KIDS]
+    detection:
+      method: manual
+
+  - id: CORE-CNT-03
+    title: Teachers know what they may do with the content
+    level: SHOULD
+    tier: 2
+    profiles: [core]
+    age_bands: [all]
+    requirement: >
+      The licence terms say, in plain words, what teachers and learners may do with the content: show it in
+      class, use it offline, put it on the school's learning platform, print it, adapt it and share it with
+      colleagues. What teachers and learners create in the product stays theirs, and they can take it with
+      them. Third-party and open content keeps its licence and credit, and AI-generated content is labelled
+      as such.
+    rationale: >
+      Legal compliance is one of the eight EU quality criteria for digital education content. The guidelines
+      warn that teachers cannot freely copy, adapt or share content just because it is used in a school, and
+      ask for licence terms that are easy to understand and that leave what teachers and learners create in
+      their hands. The EU teaching exception (DSM Directive Art. 5) applies differently in each Member State
+      and can be limited where licences are offered, so clear licence terms matter. Copyright and related
+      rights rest on the InfoSoc Directive.
+    improvement: >
+      Add a "What you can do with this content" page with a short yes or no list, mark open content with its
+      Creative Commons licence, and include learners' and teachers' own work in the export (CORE-INT-02).
+    effort: low
+    sources: [EU-DEC, COPY-DSM, COPY-INFOSOC]
     detection:
       method: manual
 
@@ -2030,6 +2085,32 @@ rules:
     improvement: Review family-themed content with a teacher and a school psychologist, add "I don't have one" paths, and add content notes for sensitive themes.
     effort: low
     sources: [UNCRC-GC25, EU-DEC, ET4G2]
+    detection:
+      method: manual
+
+  - id: CORE-DES-09
+    title: Engagement comes from the learning task
+    level: SHOULD
+    tier: 2
+    profiles: [core]
+    age_bands: [all]
+    requirement: >
+      Learners stay engaged because the learning task is worth doing: they think, try, discuss and reflect;
+      they get a challenge at the right level; they can choose topics or ways to show what they learned; they
+      can create and work together. Points, badges and challenges, where used, add to this and do not replace
+      it (A-MOT rules). The team checks engagement by asking learners and teachers and by looking at learning,
+      not at time spent in the product.
+    rationale: >
+      Engaging learning experiences are one of the eight EU quality criteria for digital education content:
+      the guidelines ask for content that makes learners think, do, discuss and reflect, offers choice and
+      collaboration, adapts difficulty, and keeps badges in support of intrinsic motivation. Meta-analyses find
+      that tangible, expected rewards can lower intrinsic motivation, and that autonomous motivation goes with
+      better learning and well-being.
+    improvement: >
+      For each activity, write down what the learner thinks about or makes, add at least one choice and one
+      moment of reflection or discussion, and ask a class what they enjoyed and what they learned.
+    effort: medium
+    sources: [EU-DEC, R-DECI1999, R-HOWARD2021, R-SAILER2020]
     detection:
       method: manual
 

@@ -129,3 +129,42 @@ def test_site_example_links_resolve():
     landing = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     assert "Let's get you started" in landing and 'href="examples/"' in landing and 'href="submit/"' in landing
     assert "Nothing is uploaded or sent" in (ROOT / "docs" / "submit" / "index.html").read_text(encoding="utf-8")
+
+
+# --------------------------------------------------------------------------- EU content criteria
+def test_eu_criteria_map_shape():
+    crit = precheck.load_criteria(ROOT, "eu-content")["criteria"]
+    assert [c["id"] for c in crit] == ["DEC-PED", "DEC-ENG", "DEC-ACC", "DEC-REL", "DEC-IMP", "DEC-LEG", "DEC-INT", "DEC-FIN"]
+    assert {c["group"] for c in crit} == {"classroom", "shared", "school"}
+    std = scan.load_standard(ROOT)
+    for rid in ("CORE-GOV-04", "CORE-CNT-03", "CORE-DES-09"):
+        assert std.rules[rid]["level"] == "SHOULD" and "EU-DEC" in std.rules[rid]["sources"]
+    # every new gap rule is used by the criterion it closes
+    rules = {c["id"]: set(c.get("rules") or []) for c in crit}
+    assert "CORE-GOV-04" in rules["DEC-FIN"] and "CORE-CNT-03" in rules["DEC-LEG"] and "CORE-DES-09" in rules["DEC-ENG"]
+
+
+def test_eu_precheck_profile(tmp_path):
+    m, _ = precheck.run(GOOD, ROOT, kind="eu-content")
+    assert m["set"] == "eu-content" and len(m["criteria"]) == 8
+    assert m["characterizing_goal"] is None
+    c = by_id(m)
+    assert c["DEC-REL"]["status"] == "missing"                     # statement required, none given
+    assert any("content_quality.claims.DEC-REL" in r for r in c["DEC-REL"]["reasons"])
+    assert c["DEC-ENG"]["claim"]["evidence"][0]["found"] is True
+    out = precheck.write_outputs(m, tmp_path, ["json", "md", "html"])
+    assert {p.name for p in out} == {"eu-content.json", "eu-content.md", "eu-content.html"}
+    html_ = (tmp_path / "eu-content.html").read_text(encoding="utf-8")
+    assert "A profile, not a score" in html_ and "not a certification" in html_
+    md = precheck.render_md(m)
+    assert md.startswith("# EU content criteria pre-check") and "## In the classroom" in md
+    # the serious-game pre-check is unchanged by default
+    sg, _ = precheck.run(GOOD, ROOT)
+    assert sg["set"] == "serious-games" and len(sg["criteria"]) == 22
+
+
+def test_label_package_has_both_prechecks(tmp_path):
+    z, man = metadata.build_package(GOOD, ROOT, tmp_path)
+    paths = {f["path"] for f in man["files"]}
+    assert "precheck/eu-content.json" in paths and "precheck/precheck.json" in paths
+    assert sum(man["eu_content_summary"].values()) == 8

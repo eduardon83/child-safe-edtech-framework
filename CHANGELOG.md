@@ -5,6 +5,16 @@ Open items and what we are watching: [legislation.md, watch list](framework/legi
 
 ## Unreleased
 
+- **EU content criteria** (v0.15.0): the eight quality criteria of the EU guidelines *Making informed choices on
+  digital education content* are mapped to CSEF rules, Compass targets and team statements
+  (`framework/eu-content/criteria.yaml`, generated table in [eu-content/README.md](framework/eu-content/README.md)).
+  `precheck.py --set eu-content` shows the profile: one row per criterion, no total. It is in the Workbench and in
+  the label package. Statements go in a new `content_quality` block.
+- **Three new rules** for the gaps the mapping found, all SHOULD at level 2: CORE-GOV-04 price, total cost and
+  continuity are clear to schools (financial viability); CORE-CNT-03 teachers know what they may do with the
+  content (licences and copyright); CORE-DES-09 engagement comes from the learning task. CORE-CNT-01 now cites
+  copyright law. New sources: COPY-INFOSOC (Directive 2001/29/EC) and COPY-DSM (Directive (EU) 2019/790).
+  Rules: 131 to 134. Sources: 94 to 96, plus 9 in the Portugal pack.
 - **Text admin** ([admin/](admin/README.md)): a web page to edit the information text of CSEF and HDSF without code,
   with email and password sign-in. It runs as a Cloudflare Worker. Each save is a commit to `main`; the new workflow
   `rebuild-after-edit.yml` regenerates the site, runs the checks and publishes. Buttons, labels, ids, levels and checks

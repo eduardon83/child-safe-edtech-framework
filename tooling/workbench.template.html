@@ -143,6 +143,7 @@ footer{border-top:1px solid var(--c-line);background:var(--c-panel);padding:28px
 <div class="tool" data-t="describe"><label><input type="checkbox" value="describe" checked><span><span class="who">Decision makers, everyone</span><b>Description check</b><p>Reads the product description and the files it links. What is missing, what to fix first, and what a person must check. Code checks are listed for your developers.</p></span></label></div>
 <div class="tool" data-t="compass"><label><input type="checkbox" value="compass" checked><span><span class="who">Designers, educators</span><b>Literacy Compass</b><p>What your documents show the product teaches about digital, media and AI literacy, and how you know. Claims with nothing behind them, and copy that teaches the opposite.</p></span></label></div>
 <div class="tool" data-t="precheck"><label><input type="checkbox" value="precheck"><span><span class="who">Teams preparing a label</span><b>Serious-game pre-check</b><p>22 published quality criteria: ready, partial or missing, with what to add. Not a label.</p></span></label></div>
+<div class="tool" data-t="eucontent"><label><input type="checkbox" value="eucontent"><span><span class="who">Teams selling to schools</span><b>EU content criteria</b><p>The 8 criteria schools use from the EU guidelines on digital education content: ready, partial or missing, as a profile. Not a score.</p></span></label></div>
 <div class="tool" data-t="package"><label><input type="checkbox" value="package"><span><span class="who">Teams preparing a label</span><b>Label package</b><p>Standard metadata (SG-MDF and schema.org), the checks and your evidence index, in one zip with hashes.</p></span></label></div>
 <div class="tool" data-t="coc"><label><input type="checkbox" value="coc"><span><span class="who">Industry bodies, companies</span><b>Code-of-conduct comparison</b><p>Compares a code of conduct with what the EU KIDS Act expects from codes and with the CSEF rules.</p></span></label>
 <div class="extra"><label class="small" for="cocfile">The code of conduct</label><input id="cocfile" type="file" accept=".md,.txt,.html,.htm,.pdf,.docx"><div class="note" id="cocname"></div></div></div>
@@ -292,7 +293,7 @@ $('#example').addEventListener('click', async () => {
       docs.set(path, text);
     }
     renderFiles();
-    ['describe', 'compass', 'precheck', 'package', 'coc', 'events'].forEach(t => { document.querySelector(`.tool[data-t=${t}] input`).checked = true; });
+    ['describe', 'compass', 'precheck', 'eucontent', 'package', 'coc', 'events'].forEach(t => { document.querySelector(`.tool[data-t=${t}] input`).checked = true; });
     $('#buildfeed').checked = true; paint();
     await yamlToForm(ex['csef.yaml']);
     status('The example game is loaded: Garden of Numbers, a fictional maths game. Press "Run the checks".', 'ok');
@@ -317,7 +318,7 @@ $('#run').addEventListener('click', async () => {
     const y = await syncYaml();
     py.globals.set('Y', y);
     const gaps = JSON.parse(await py.runPythonAsync('json.dumps(workbench.check_form(Y))'));
-    if (gaps.length && tools.some(t => ['describe', 'precheck', 'package'].includes(t))) {
+    if (gaps.length && tools.some(t => ['describe', 'precheck', 'eucontent', 'package'].includes(t))) {
       $('#gaps').innerHTML = gaps.map(g => `<li>${esc(g)}</li>`).join(''); $('#gaps').hidden = false;
     }
     status('Reading your files...');
