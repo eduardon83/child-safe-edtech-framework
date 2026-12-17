@@ -101,6 +101,9 @@ in the catalogue is sent (CORE-DAT-19). The scanner compares event names in code
 
 An event may also have an `evidence_role` (session_start, unit_start, unit_complete, help, stuck, setting,
 assessment, mode, session_end). The roles let `build-feed` compute the open evidence features without custom code.
+A figure is made only when the catalogue declares the events it comes from, so a figure you did not collect never
+shows as zero. Give `build-feed --figures` the figures that were approved, and nothing else is published. The
+[CSEF Evidence Kit](https://github.com/eduardon83/csef-evidence-kit) plans the catalogue from the figures you choose.
 
 ## 4. Detectors, inferences and engagement metrics
 
@@ -208,7 +211,7 @@ python3 tooling/evidence.py check-events --events events.tsv --catalogue docs/ev
 python3 tooling/evidence.py build-feed --events events.tsv --catalogue docs/event-catalogue.yaml \
   --game "Garden of Numbers" --maker "Example Studio" --collected-under own_study \
   --approval "Ethics committee, ref. 2026-031" --instrument "Fractions check, 10 items" \
-  --class-countries class-countries.csv --out-dir feed --zip
+  --figures EV-TIME,EV-DONE,EV-HELP,EV-GAIN --class-countries class-countries.csv --out-dir feed --zip
 
 # 3. Check a feed before you publish it, or before you show someone else's
 python3 tooling/evidence.py check-feed --feed feed.zip --out-dir csef-feed-check

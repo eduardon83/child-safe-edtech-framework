@@ -364,10 +364,23 @@ SETTING_CATS = {"captions": "captions", "text_size": "text_size", "reduced_motio
                 "read_aloud": "audio", "audio": "audio", "high_contrast": "high_contrast"}
 
 
+def declared_roles(cat: dict) -> set:
+    """Evidence roles the catalogue declares, plus 'active' when it declares an event of that name."""
+    idx = catalogue_index(cat)
+    roles = {e.get("evidence_role") for e in idx.values()} - {None}
+    return roles | ({"active"} if "active" in idx else set())
+
+
 def compute_features(events: list[dict], cat: dict, ont: dict, min_players: int, min_classes: int, round_to: int = 5,
-                     class_country: dict | None = None, instrument: str | None = None) -> dict:
-    """One row per figure, for the whole group and for every age band and country large enough on its own."""
+                     class_country: dict | None = None, instrument: str | None = None, only: set | None = None) -> dict:
+    """One row per figure, for the whole group and for every age band and country large enough on its own.
+    A figure is made only when the catalogue declares the events it is computed from, so a figure that was not
+    collected never shows as zero. only: the figures approved for this feed (CONTEXT is always kept)."""
     f = play_facts(events, cat)
+    roles = declared_roles(cat)
+    has_done = {"unit_start", "unit_complete"} <= roles
+    has_help = "help" in roles
+    has_time = bool(roles & {"unit_start", "unit_complete", "active"})
     class_country = class_country or {}
     pc = f["player_class"]
     sm = sorted(f["months"])
@@ -394,25 +407,30 @@ def compute_features(events: list[dict], cat: dict, ont: dict, min_players: int,
                 continue
             name = unit_label(u)
             fin = {p: m for p, m in f["finished"][u].items() if p in group}
-            if ok(set(fin)):
+            if not has_done:
+                pass
+            elif ok(set(fin)):
                 for st, q in (("p25", .25), ("p50", .5), ("p75", .75)):
                     add(name, order, "EV-TIME", st, _num(pct(list(fin.values()), q), 1), set(fin), age, country)
             else:
                 suppressed.append(dict(tag, unit=u, feature="EV-TIME", reason="fewer finishers than the minimum"))
-            add(name, order, "EV-DONE", "share", _num(len(set(fin) & ps) / len(ps)), ps, age, country)
+            if has_done:
+                add(name, order, "EV-DONE", "share", _num(len(set(fin) & ps) / len(ps)), ps, age, country)
             if any(d.get("evidence_role") == "stuck" for d in cat.get("detectors") or []):
                 add(name, order, "EV-STUCK", "share", _num(len(f["stuck"][u] & ps) / len(ps)), ps, age, country)
-            add(name, order, "EV-HELP", "share", _num(len(f["helped"][u] & ps) / len(ps)), ps, age, country)
+            if has_help:
+                add(name, order, "EV-HELP", "share", _num(len(f["helped"][u] & ps) / len(ps)), ps, age, country)
         if not ok(group):
             suppressed.append(dict(tag, unit=WHOLE, reason="fewer than the minimum players or classes"))
             return
         act = {p: f["active"][p] / 60.0 for p in group if f["active"].get(p)}
-        if ok(set(act)):
+        if has_time and ok(set(act)):
             for st, q in (("p25", .25), ("p50", .5), ("p75", .75)):
                 add(WHOLE, 0, "EV-TIME", st, _num(pct(list(act.values()), q), 1), set(act), age, country)
         if any(d.get("evidence_role") == "stuck" for d in cat.get("detectors") or []):
             add(WHOLE, 0, "EV-STUCK", "share", _num(len(set().union(*f["stuck"].values()) & group) / len(group)) if f["stuck"] else 0, group, age, country)
-        add(WHOLE, 0, "EV-HELP", "share", _num(len(set().union(*f["helped"].values()) & group) / len(group)) if f["helped"] else 0, group, age, country)
+        if has_help:
+            add(WHOLE, 0, "EV-HELP", "share", _num(len(set().union(*f["helped"].values()) & group) / len(group)) if f["helped"] else 0, group, age, country)
         stops = {s: v for s, v in f["sess_stop"].items() if f["sess_player"].get(s) in group}
         if stops and ok({f["sess_player"][s] for s in stops}):
             add(WHOLE, 0, "EV-STOP", "share", _num(sum(1 for v in stops.values() if v) / len(stops)), {f["sess_player"][s] for s in stops}, age, country)
@@ -459,6 +477,8 @@ def compute_features(events: list[dict], cat: dict, ont: dict, min_players: int,
                                 ("months", "list", ",".join(sm))):
             if val not in ("", None):
                 add(WHOLE, 0, "CONTEXT", stat, val, everyone, "all", "all", category=cat_)
+    if only:
+        rows[:] = [r for r in rows if r["feature"] in only or r["feature"] == "CONTEXT"]
     rows.sort(key=lambda r: (r["age_band"] != "all", r["age_band"], r["country"] != "all", r["country"], r["unit_order"] == 0, r["unit_order"]))
     return {
         "rows": rows, "suppressed": suppressed, "period": period,
@@ -491,13 +511,18 @@ def read_class_countries(path: Path | str | None) -> dict:
 
 def build_feed(events: list[dict], cat: dict, opts: dict, root: Path = ROOT) -> dict:
     """Returns {files: {name: text}, meta, features}. opts: game, url, maker, maker_url, collected_under, approval,
-    instrument, countries, languages, purposes, min_players, min_classes, licence, class_countries (dict)."""
+    instrument, countries, languages, purposes, min_players, min_classes, licence, class_countries (dict),
+    figures (the approved figures: nothing else is published)."""
     ont = load_ontology(root)
     th = ont["thresholds"]
     mp = max(int(opts.get("min_players") or th["min_players"]), th["min_players"])
     mc = max(int(opts.get("min_classes") or th["min_classes"]), th["min_classes"])
+    only = set(opts.get("figures") or [])
+    known = {x["id"] for x in ont["features"]}
+    if only - known:
+        raise ValueError(f"unknown figures: {', '.join(sorted(only - known))}")
     feat = compute_features(events, cat, ont, mp, mc, th.get("round_counts_to", 5), opts.get("class_countries") or {},
-                            opts.get("instrument"))
+                            opts.get("instrument"), only or None)
     if opts.get("languages") and feat["rows"]:
         r0 = next((r for r in feat["rows"] if r["feature"] == "CONTEXT"), None)
         if r0:
@@ -836,6 +861,7 @@ def main(argv=None) -> int:
     bf.add_argument("--countries", default="")
     bf.add_argument("--languages", default="")
     bf.add_argument("--class-countries", help="CSV or TSV with instance_id and country, kept by the controller: adds figures per country")
+    bf.add_argument("--figures", default="", help="the approved figures, such as EV-TIME,EV-HELP: nothing else is published")
     bf.add_argument("--min-players", type=int)
     bf.add_argument("--min-classes", type=int)
     bf.add_argument("--zip", action="store_true")
@@ -862,6 +888,7 @@ def main(argv=None) -> int:
             return 1
         feed = build_feed(events, cat, {
             "game": a.game, "url": a.url, "maker": a.maker, "maker_url": a.maker_url, "collected_under": a.collected_under,
+            "figures": [s.strip() for s in a.figures.split(",") if s.strip()],
             "approval": a.approval, "instrument": a.instrument,
             "countries": [x.strip() for x in a.countries.split(",") if x.strip()],
             "languages": [x.strip() for x in a.languages.split(",") if x.strip()],

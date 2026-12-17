@@ -5,6 +5,10 @@ Open items and what we are watching: [legislation.md, watch list](framework/legi
 
 ## Unreleased
 
+- **Feeds publish only what was collected and approved**: `build-feed` makes a figure only when the event catalogue
+  declares the events it comes from. Before, a feed without help events showed EV-HELP as 0, which reads as "no one
+  needed help". New `--figures` (and the `figures` option): the approved figures, nothing else is published.
+  Found while testing the new CSEF Evidence Kit, which chooses data by figure.
 - **EU content criteria** (v0.15.0): the eight quality criteria of the EU guidelines *Making informed choices on
   digital education content* are mapped to CSEF rules, Compass targets and team statements
   (`framework/eu-content/criteria.yaml`, generated table in [eu-content/README.md](framework/eu-content/README.md)).

@@ -258,3 +258,29 @@ def test_check_feed_reads_both_manifest_shapes():
     assert isinstance(man["files"], list)
     files2 = dict(files, **{"MANIFEST.json": json.dumps({"files": {e["path"]: e["sha256"] for e in man["files"]}})})
     assert evidence.check_feed(files2)["ok"]
+
+
+def test_feed_publishes_only_approved_figures():
+    cols, evs = events()
+    feed = evidence.build_feed(evs, evidence.load_yaml(CAT), {"collected_under": "own_study", "figures": ["EV-TIME", "EV-HELP"]})
+    assert {r["feature"] for r in feed["features"]["rows"]} == {"EV-TIME", "EV-HELP", "CONTEXT"}
+    try:
+        evidence.build_feed(evs, evidence.load_yaml(CAT), {"collected_under": "own_study", "figures": ["EV-FUN"]})
+        raise AssertionError("an unknown figure was accepted")
+    except ValueError:
+        pass
+
+
+def test_figure_not_collected_is_not_shown_as_zero():
+    cols, evs = events()
+    cat = evidence.load_yaml(CAT)
+    no_help = dict(cat, events=[e for e in cat["events"] if e.get("evidence_role") != "help"])
+    keep = {e["name"] for e in no_help["events"] + (no_help.get("detectors") or [])}
+    evs = [e for e in evs if e.get("event_name") in keep]
+    feats = {r["feature"] for r in evidence.build_feed(evs, no_help, {"collected_under": "own_study"})["features"]["rows"]}
+    assert "EV-HELP" not in feats and "EV-TIME" in feats
+    only_checks = dict(cat, events=[e for e in cat["events"] if e.get("evidence_role") in ("session_start", "session_end", "assessment")],
+                       detectors=[])
+    keep = {e["name"] for e in only_checks["events"]}
+    rows = evidence.build_feed([e for e in events()[1] if e.get("event_name") in keep], only_checks, {"collected_under": "own_study"})["features"]["rows"]
+    assert not {"EV-TIME", "EV-DONE", "EV-HELP", "EV-STUCK"} & {r["feature"] for r in rows}
